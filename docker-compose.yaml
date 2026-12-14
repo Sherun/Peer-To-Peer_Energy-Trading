@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # Prosumer Simulator
+  prosumer-sim:
+    build:
+      context: ./python_simulator
+      dockerfile: Dockerfile.prosumer
+    container_name: prosumer-001
+    ports:
+      - "8000:8000"
+    environment:
+      - METER_ID=prosumer-001
+      - BESS_CAPACITY_KWH=100.0
+      - MAX_SOLAR_KW=10.0
+      - TOTAL_SLOTS=2
+      - BASE_PRICE_LKR=35.00
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  # EV Simulator
+  ev-sim:
+    build:
+      context: ./python_simulator
+      dockerfile: Dockerfile.ev
+    container_name: ev-001
+    ports:
+      - "8001:8001"
+    environment:
+      - EV_ID=ev-001
+      - BATTERY_CAPACITY_KWH=60.0
+      - LOCATION=Colombo 07
+      - INITIAL_SOC=0.3
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  # Backend API
+  backend-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: energy-api
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - CHANNEL_NAME=energychannel
+      - CHAINCODE_NAME=energycc
+      - PROSUMER_SIMULATORS=http://prosumer-sim:8000
+      - EV_SIMULATORS=http://ev-sim:8001
+    volumes:
+      - ./backend/app/wallet:/app/wallet
+      - ./fablo-target:/app/fablo-target:ro
+    networks:
+      - energy-net
+    depends_on:
+      - prosumer-sim
+      - ev-sim
+    restart: unless-stopped
+    command: npm run api
+
+  # Backend Scheduler
+  backend-scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: energy-scheduler
+    environment:
+      - CHANNEL_NAME=energychannel
+      - CHAINCODE_NAME=energycc
+      - PROSUMER_SIMULATORS=http://prosumer-sim:8000
+      - EV_SIMULATORS=http://ev-sim:8001
+      - POLL_INTERVAL_MS=60000
+    volumes:
+      - ./backend/app/wallet:/app/wallet
+      - ./fablo-target:/app/fablo-target:ro
+    networks:
+      - energy-net
+    depends_on:
+      - prosumer-sim
+      - ev-sim
+    restart: unless-stopped
+    command: npm run scheduler
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: energy-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    networks:
+      - energy-net
+    depends_on:
+      - backend-api
+    restart: unless-stopped
+
+networks:
+  energy-net:
+    driver: bridge

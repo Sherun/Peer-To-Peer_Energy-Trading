@@ -1,0 +1,8 @@
+PeerOrgs:
+  - Name: Prosumers
+    Domain: prosumer.energy.com
+    Specs:
+    Template:
+      Count: 1
+    Users:
+      Count: 1

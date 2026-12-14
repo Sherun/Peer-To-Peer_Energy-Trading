@@ -1,0 +1,33 @@
+name: fablo-test-network-prosumers
+description: Connection profile for Prosumers in Fablo network
+version: 1.0.0
+client:
+  organization: Prosumers
+organizations:
+  Prosumers:
+    mspid: ProsumersMSP
+    peers:
+      - peer0.prosumer.energy.com
+      - peer0.ev.energy.com
+      - peer0.regulator.energy.com
+    certificateAuthorities:
+      - ca.prosumer.energy.com
+peers:
+  peer0.prosumer.energy.com:
+    url: grpc://localhost:7041
+  peer0.ev.energy.com:
+    url: grpc://localhost:7061
+  peer0.regulator.energy.com:
+    url: grpc://localhost:7081
+certificateAuthorities:
+  ca.prosumer.energy.com:
+    url: http://localhost:7040
+    caName: ca.prosumer.energy.com
+    httpOptions:
+      verify: false
+orderers:
+  orderer0.group1.orderer.energy.com:
+    url: grpc://localhost:7030
+channels:
+  energychannel:
+    peers: {}

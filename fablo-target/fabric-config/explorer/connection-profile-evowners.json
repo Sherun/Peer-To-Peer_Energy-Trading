@@ -1,0 +1,49 @@
+{
+  "name": "fablo-test-network-evowners",
+  "description": "Connection profile for Hyperledger Explorer in Fablo network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "EVOwners",
+    "tlsEnable": false,
+    "enableAuthentication": true,
+    "adminCredential": {
+      "id": "admin",
+      "password": "adminpw"
+    },
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        },
+        "orderer": "300"
+      }
+    }
+  },
+  "organizations": {
+    "EVOwners": {
+      "mspid": "EVOwnersMSP",
+      "adminPrivateKey": {
+        "path": "/tmp/crypto/peerOrganizations/ev.energy.com/users/Admin@ev.energy.com/msp/keystore/priv-key.pem"
+      },
+      "peers": [
+        "peer0.ev.energy.com"
+      ],
+      "signedCert": {
+        "path": "/tmp/crypto/peerOrganizations/ev.energy.com/users/Admin@ev.energy.com/msp/signcerts/Admin@ev.energy.com-cert.pem"
+      }
+    }
+  },
+  "peers": {
+    "peer0.ev.energy.com": {
+      "url": "grpc://peer0.ev.energy.com:7061",
+      "tlsCACerts": {
+        "path": "/tmp/crypto/peerOrganizations/ev.energy.com/msp/tlscacerts/tlsca.ev.energy.com-cert.pem"
+      }
+    }
+  },
+  "channels": {
+    "energychannel": {
+      "peers": {}
+    }
+  }
+}

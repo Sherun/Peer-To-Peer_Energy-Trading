@@ -1,0 +1,17 @@
+{
+  "network-configs": {
+    "network-prosumers": {
+      "name": "Network of Prosumers",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-prosumers.json"
+    },
+    "network-evowners": {
+      "name": "Network of EVOwners",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-evowners.json"
+    },
+    "network-regulator": {
+      "name": "Network of Regulator",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-regulator.json"
+    }
+  },
+  "license": "Apache-2.0"
+}

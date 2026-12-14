@@ -1,0 +1,28 @@
+{
+  "name": "energy-trading-backend",
+  "version": "1.0.0",
+  "description": "Backend for P2P Energy Trading",
+  "main": "app/api.js",
+  "scripts": {
+    "api": "node app/api.js",
+    "scheduler": "node app/scheduler.js",
+    "sdk": "node app/sdk.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "fabric-network": "^2.2.20",
+    "fabric-ca-client": "^2.2.20",
+    "node-fetch": "^2.7.0"
+  },
+  "overrides": {
+    "jsrsasign": "^11.0.0",
+    "tough-cookie": "^4.1.3",
+    "form-data": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "author": "Sherun",
+  "license": "Apache-2.0"
+}

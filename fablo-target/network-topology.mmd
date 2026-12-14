@@ -1,0 +1,33 @@
+graph TD
+
+  subgraph Org_Orderer [Org: Orderer]
+    CA_ca_Orderer[CA: ca_Orderer - sqlite]
+  end
+
+  subgraph Org_Prosumers [Org: Prosumers]
+    CA_ca_Prosumers[CA: ca_Prosumers - sqlite]
+    Prosumers_peer0[Peer: peer0]
+  end
+
+  subgraph Org_EVOwners [Org: EVOwners]
+    CA_ca_EVOwners[CA: ca_EVOwners - sqlite]
+    EVOwners_peer0[Peer: peer0]
+  end
+
+  subgraph Org_Regulator [Org: Regulator]
+    CA_ca_Regulator[CA: ca_Regulator - sqlite]
+    Regulator_peer0[Peer: peer0]
+  end
+
+  subgraph Channel_energychannel [Channel: energychannel]
+    Chaincode_energycc[Chaincode: energycc]
+  end
+
+  %% Connections
+  Org_Orderer --> Channel_energychannel
+  Org_Prosumers -.-> Channel_energychannel
+  Prosumers_peer0 --> Channel_energychannel
+  Org_EVOwners -.-> Channel_energychannel
+  EVOwners_peer0 --> Channel_energychannel
+  Org_Regulator -.-> Channel_energychannel
+  Regulator_peer0 --> Channel_energychannel

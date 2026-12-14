@@ -1,0 +1,126 @@
+{
+  "$schema": "https://github.com/hyperledger-labs/fablo/releases/download/2.2.0/schema.json",
+  "global": {
+    "fabricVersion": "2.5.12",
+    "tls": false,
+    "peerDevMode": false,
+    "engine": "docker",
+    "tools": {
+      "explorer": true
+    }
+  },
+  "orgs": [
+    {
+      "organization": {
+        "name": "Orderer",
+        "domain": "orderer.energy.com",
+        "mspName": "OrdererMSP"
+      },
+      "ca": {
+        "prefix": "ca",
+        "db": "sqlite"
+      },
+      "orderers": [
+        {
+          "groupName": "group1",
+          "type": "solo",
+          "instances": 1,
+          "prefix": "orderer"
+        }
+      ],
+      "tools": {
+        "fabloRest": false
+      }
+    },
+    {
+      "organization": {
+        "name": "Prosumers",
+        "domain": "prosumer.energy.com",
+        "mspName": "ProsumersMSP"
+      },
+      "ca": {
+        "prefix": "ca",
+        "db": "sqlite"
+      },
+      "peer": {
+        "instances": 1,
+        "db": "CouchDb",
+        "prefix": "peer"
+      },
+      "tools": {
+        "fabloRest": true,
+        "explorer": true
+      }
+    },
+    {
+      "organization": {
+        "name": "EVOwners",
+        "domain": "ev.energy.com",
+        "mspName": "EVOwnersMSP"
+      },
+      "ca": {
+        "prefix": "ca",
+        "db": "sqlite"
+      },
+      "peer": {
+        "instances": 1,
+        "db": "CouchDb",
+        "prefix": "peer"
+      },
+      "tools": {
+        "fabloRest": true,
+        "explorer": true
+      }
+    },
+    {
+      "organization": {
+        "name": "Regulator",
+        "domain": "regulator.energy.com",
+        "mspName": "RegulatorMSP"
+      },
+      "ca": {
+        "prefix": "ca",
+        "db": "sqlite"
+      },
+      "peer": {
+        "instances": 1,
+        "db": "CouchDb",
+        "prefix": "peer"
+      },
+      "tools": {
+        "fabloRest": true,
+        "explorer": true
+      }
+    }
+  ],
+  "channels": [
+    {
+      "name": "energychannel",
+      "orgs": [
+        {
+          "name": "Prosumers",
+          "peers": ["peer0"]
+        },
+        {
+          "name": "EVOwners",
+          "peers": ["peer0"]
+        },
+        {
+          "name": "Regulator",
+          "peers": ["peer0"]
+        }
+      ]
+    }
+  ],
+  "chaincodes": [
+    {
+      "name": "energycc",
+      "version": "1.0",
+      "lang": "node",
+      "channel": "energychannel",
+      "directory": "./chaincodes/energycc",
+      "privateData": []
+    }
+  ],
+  "hooks": {}
+}

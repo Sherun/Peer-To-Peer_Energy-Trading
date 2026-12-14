@@ -1,0 +1,51 @@
+{
+  "name": "fablo-test-network-regulator",
+  "description": "Connection profile for Regulator in Fablo network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Regulator"
+  },
+  "organizations": {
+    "Regulator": {
+      "mspid": "RegulatorMSP",
+      "peers": [
+        "peer0.prosumer.energy.com",
+        "peer0.ev.energy.com",
+        "peer0.regulator.energy.com"
+      ],
+      "certificateAuthorities": [
+        "ca.regulator.energy.com"
+      ]
+    }
+  },
+  "peers": {
+    "peer0.prosumer.energy.com": {
+      "url": "grpc://localhost:7041"
+    },
+    "peer0.ev.energy.com": {
+      "url": "grpc://localhost:7061"
+    },
+    "peer0.regulator.energy.com": {
+      "url": "grpc://localhost:7081"
+    }
+  },
+  "certificateAuthorities": {
+    "ca.regulator.energy.com": {
+      "url": "http://localhost:7080",
+      "caName": "ca.regulator.energy.com",
+      "httpOptions": {
+        "verify": false
+      }
+    }
+  },
+  "orderers": {
+    "orderer0.group1.orderer.energy.com": {
+      "url": "grpc://localhost:7030"
+    }
+  },
+  "channels": {
+    "energychannel": {
+      "peers": {}
+    }
+  }
+}

@@ -1,0 +1,33 @@
+name: fablo-test-network-evowners
+description: Connection profile for EVOwners in Fablo network
+version: 1.0.0
+client:
+  organization: EVOwners
+organizations:
+  EVOwners:
+    mspid: EVOwnersMSP
+    peers:
+      - peer0.prosumer.energy.com
+      - peer0.ev.energy.com
+      - peer0.regulator.energy.com
+    certificateAuthorities:
+      - ca.ev.energy.com
+peers:
+  peer0.prosumer.energy.com:
+    url: grpc://localhost:7041
+  peer0.ev.energy.com:
+    url: grpc://localhost:7061
+  peer0.regulator.energy.com:
+    url: grpc://localhost:7081
+certificateAuthorities:
+  ca.ev.energy.com:
+    url: http://localhost:7060
+    caName: ca.ev.energy.com
+    httpOptions:
+      verify: false
+orderers:
+  orderer0.group1.orderer.energy.com:
+    url: grpc://localhost:7030
+channels:
+  energychannel:
+    peers: {}
